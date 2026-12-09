@@ -1,0 +1,6 @@
+# LF everywhere, so pinned SHA-256 values are the same on Windows and on the CI runners.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.webp binary

@@ -1,0 +1,36 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Local runtime data (databases, session stores, run outputs not meant for the repo)
+*.db
+*.db-shm
+*.db-wal
+runtime/
+eval/runs/scratch/
+
+# Held-out cases never live in this repository
+*heldout*.jsonl
+
+# Video drafts and recordings (published only with the owner's yes)
+docs/video/draft/
+*.webm
+
+# Local tool settings
+.claude/
+
+# Private notes kept outside every repo
+brand-content/

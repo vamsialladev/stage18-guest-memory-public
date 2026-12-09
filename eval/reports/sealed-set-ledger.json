@@ -1,0 +1,12 @@
+{
+  "A": {
+    "commit": "9a37598e2e8792a33aaeb2a1cc297743eca7a08f",
+    "when": "20261206-211932",
+    "report": "heldout-armA-20261206-211932-frozen-9a37598/report.md"
+  },
+  "L": {
+    "commit": "c9360418dacf83c7e862f625444f163c08ca4f43",
+    "when": "20261208-152727",
+    "report": "heldout-armL-20261208-152727-reg002/report.md"
+  }
+}

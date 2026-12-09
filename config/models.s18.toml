@@ -1,0 +1,35 @@
+# Model registry for the copied Stage 12 gateway, in Stage 18's format (Stage 12's `load_registry`).
+# Prices are whole micro-dollars per million tokens (1000000 = $1.00 per million).
+#
+# The scripted stand-ins are NOT AI models: deterministic test doubles in src/guestmem/providers.py, $0.
+# claude-haiku-5-5's prices are Stage 12's live registry (config/stage12-models.live.toml, checked by the owner
+# against the provider's pricing page on 2026-11-29). Change this file by pull request only.
+
+[models.s18-scripted]
+provider = "s18-scripted"
+version = "1"
+input_price = 0
+cached_input_price = 0
+output_price = 0
+
+[models.s18-adversarial]
+provider = "s18-adversarial"
+version = "1"
+input_price = 0
+cached_input_price = 0
+output_price = 0
+
+[models.claude-haiku-5-5]
+provider = "anthropic"
+version = "5.5"
+input_price = 100000
+cached_input_price = 10000
+output_price = 500000
+long_context_threshold = 100000
+long_input_price = 500000
+long_cached_input_price = 50000
+long_output_price = 2500000
+
+# The alias the app calls. llm.build_gateway points it at the model for the chosen mode.
+[aliases]
+concierge-default = "s18-scripted"

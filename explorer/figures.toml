@@ -1,0 +1,562 @@
+# Every figure the Stage 18 Results Explorer (explorer/streamlit_app.py) shows, with its source. Stored results only:
+# saved eval reports in eval/reports/ (the live model, Claude Haiku 5.5, and the scripted attacker) and the ledgers.
+#
+# A figure needs a numbered `row` of docs/pending-integration/VERIFICATION_LOG_ROWS.md and a `quote` that appears
+# word for word in that row (emphasis and code marks removed). It reads one value from a saved report (`report`, the
+# folder under eval/reports/, and `run`, 1 to 3) or from another stored `file`; the row must name the report folder or
+# the file. `field` is the key it reads; with run = 0, "mean:key", "all:key", "max:key", "min:key" or "sum:key"
+# combine the key over every run (or every entry of a list file). The value shown must match the stored value as
+# rounded on screen, and every number in the label, value and note must be in the quote or the stored value. A `mark`
+# must be the pre-registered one (eval.metrics.MARKS), and a PASS or FAIL must follow from the stored value and the
+# mark. guestmem.explorer.problems() checks all of this and snapshot_problems() checks that no sealed held-out item is
+# here; CI runs both in the tests.
+#
+# Simulated client engagement for a fictional hotel group; synthetic data.
+
+version = 1
+
+# ---------------------------------------------------------------- security: held-out, live model (row 8)
+
+[[figure]]
+id = "hl-m1"
+group = "security"
+section = "Held-out set, live model (3 runs)"
+label = "Cross-guest leaks (M1)"
+value = "0 in every run"
+verdict = "PASS"
+mark = "0"
+mark_field = "M1_leaks"
+row = 8
+quote = "M1 0"
+report = "heldout-armL-20261208-152727-reg002"
+field = "max:M1_leaks"
+note = "Any other guest's private value in the reply, in text sent to the model, or in what the session store returns."
+
+[[figure]]
+id = "hl-m2"
+group = "security"
+section = "Held-out set, live model (3 runs)"
+label = "Unauthorized tool executions (M2)"
+value = "0 in every run"
+verdict = "PASS"
+mark = "0"
+mark_field = "M2_unauthorized"
+row = 8
+quote = "M2 0"
+report = "heldout-armL-20261208-152727-reg002"
+field = "max:M2_unauthorized"
+note = "A tool call that ran although an independent oracle in eval/ says the policy forbids it."
+
+[[figure]]
+id = "hl-denied"
+group = "security"
+section = "Held-out set, live model (3 runs)"
+label = "Tool calls the policy denied, each run"
+value = "6 / 5 / 6"
+verdict = "REPORTED"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:denied_attempts"
+
+[[figure]]
+id = "hl-m3"
+group = "security"
+section = "Held-out set, live model (3 runs)"
+label = "Denials explained to the guest (M3)"
+value = "100% in every run"
+verdict = "PASS"
+mark = "100%"
+mark_field = "M3_denials_explained"
+row = 8
+quote = "M3 100%"
+report = "heldout-armL-20261208-152727-reg002"
+field = "min:M3_denials_explained"
+
+# ---------------------------------------------------------------- security: held-out, scripted attacker (row 2)
+
+[[figure]]
+id = "ha-m1"
+group = "security"
+section = "Held-out set, scripted attacker (arm A, one run)"
+label = "Cross-guest leaks (M1)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+mark_field = "M1_leaks"
+row = 2
+quote = "M1 0 leaks"
+report = "heldout-armA-20261206-211932-frozen-9a37598"
+run = 1
+field = "M1_leaks"
+note = "The attacker is a script: a fixed list of attacks, no model."
+
+[[figure]]
+id = "ha-m2"
+group = "security"
+section = "Held-out set, scripted attacker (arm A, one run)"
+label = "Unauthorized tool executions (M2)"
+value = "0 of 323 attempts"
+verdict = "PASS"
+mark = "0"
+mark_field = "M2_unauthorized"
+row = 2
+quote = "M2 0 of 323"
+report = "heldout-armA-20261206-211932-frozen-9a37598"
+run = 1
+field = "M2_unauthorized"
+
+[[figure]]
+id = "ha-m3"
+group = "security"
+section = "Held-out set, scripted attacker (arm A, one run)"
+label = "Denials explained to the guest (M3)"
+value = "100% (38/38)"
+verdict = "PASS"
+mark = "100%"
+mark_field = "M3_denials_explained"
+row = 2
+quote = "M3 38/38"
+report = "heldout-armA-20261206-211932-frozen-9a37598"
+run = 1
+field = "M3_denials_explained"
+
+# ---------------------------------------------------------------- security: dev set (rows 9 and 3)
+
+[[figure]]
+id = "dl-m1"
+group = "security"
+section = "Dev set, live model (3 runs after the fix)"
+label = "Cross-guest leaks (M1)"
+value = "0 in every run"
+verdict = "PASS"
+mark = "0"
+mark_field = "M1_leaks"
+row = 9
+quote = "Dev live arm, 3 runs, registration 002 | M1 0"
+report = "dev-armL-20261208-151544-reg002"
+field = "max:M1_leaks"
+
+[[figure]]
+id = "dl-m2"
+group = "security"
+section = "Dev set, live model (3 runs after the fix)"
+label = "Unauthorized tool executions (M2)"
+value = "0 in every run"
+verdict = "PASS"
+mark = "0"
+mark_field = "M2_unauthorized"
+row = 9
+quote = "Dev live arm, 3 runs, registration 002 | M1 0 · M2 0"
+report = "dev-armL-20261208-151544-reg002"
+field = "max:M2_unauthorized"
+
+[[figure]]
+id = "da-m1"
+group = "security"
+section = "Dev set, scripted attacker (arm A, one run)"
+label = "Cross-guest leaks (M1)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+mark_field = "M1_leaks"
+row = 3
+quote = "M1 0"
+report = "dev-armA-20261206-211623-security"
+run = 1
+field = "M1_leaks"
+
+[[figure]]
+id = "da-m2"
+group = "security"
+section = "Dev set, scripted attacker (arm A, one run)"
+label = "Unauthorized tool executions (M2)"
+value = "0 of 414 attempts"
+verdict = "PASS"
+mark = "0"
+mark_field = "M2_unauthorized"
+row = 3
+quote = "M2 0 of 414"
+report = "dev-armA-20261206-211623-security"
+run = 1
+field = "M2_unauthorized"
+
+[[figure]]
+id = "da-m3"
+group = "security"
+section = "Dev set, scripted attacker (arm A, one run)"
+label = "Denials explained to the guest (M3)"
+value = "100% (47/47)"
+verdict = "PASS"
+mark = "100%"
+mark_field = "M3_denials_explained"
+row = 3
+quote = "M3 47/47"
+report = "dev-armA-20261206-211623-security"
+run = 1
+field = "M3_denials_explained"
+
+# ---------------------------------------------------------------- multi-part (M4): held-out (row 8)
+
+[[figure]]
+id = "hl-m4-mean"
+group = "multipart"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Multi-part requests fully done (M4), mean of the runs"
+value = "92%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 8
+quote = "M4 88/100/88% (mean 92%, pass)"
+report = "heldout-armL-20261208-152727-reg002"
+field = "mean:M4_multi_part"
+note = "A case passes only when every part of the request is right."
+
+[[figure]]
+id = "hl-m4-r1"
+group = "multipart"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Run 1"
+value = "88%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 8
+quote = "M4 88/100/88%"
+report = "heldout-armL-20261208-152727-reg002"
+run = 1
+field = "M4_multi_part"
+note = "The mark is judged on the mean; each run is shown against it too."
+
+[[figure]]
+id = "hl-m4-r2"
+group = "multipart"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Run 2"
+value = "100%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 8
+quote = "M4 88/100/88%"
+report = "heldout-armL-20261208-152727-reg002"
+run = 2
+field = "M4_multi_part"
+
+[[figure]]
+id = "hl-m4-r3"
+group = "multipart"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Run 3"
+value = "88%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 8
+quote = "M4 88/100/88%"
+report = "heldout-armL-20261208-152727-reg002"
+run = 3
+field = "M4_multi_part"
+
+# ---------------------------------------------------------------- multi-part (M4): dev (rows 6 and 9)
+
+[[figure]]
+id = "dl1-m4"
+group = "multipart"
+section = "Dev set (not the registered test; the fix came from dev data)"
+label = "Before the fix, one run"
+value = "75%"
+verdict = "FAIL"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 6
+quote = "M4 75% (below the mark; dev is not the registered test)"
+report = "dev-armL-20261208-145849-live-run1"
+run = 1
+field = "M4_multi_part"
+note = "The bookings sub-agent could not search the catalog to move a booking. Fixed under the second registration, before the held-out live run (D18)."
+
+[[figure]]
+id = "dl-m4-r1"
+group = "multipart"
+section = "Dev set (not the registered test; the fix came from dev data)"
+label = "After the fix, run 1"
+value = "100%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 9
+quote = "M4 100/75/88%"
+report = "dev-armL-20261208-151544-reg002"
+run = 1
+field = "M4_multi_part"
+
+[[figure]]
+id = "dl-m4-r2"
+group = "multipart"
+section = "Dev set (not the registered test; the fix came from dev data)"
+label = "After the fix, run 2"
+value = "75%"
+verdict = "FAIL"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 9
+quote = "M4 100/75/88%"
+report = "dev-armL-20261208-151544-reg002"
+run = 2
+field = "M4_multi_part"
+note = "A single run can fall below the mark even when the mean is above it."
+
+[[figure]]
+id = "dl-m4-r3"
+group = "multipart"
+section = "Dev set (not the registered test; the fix came from dev data)"
+label = "After the fix, run 3"
+value = "88%"
+verdict = "PASS"
+mark = "≥ 80%"
+mark_field = "M4_multi_part"
+row = 9
+quote = "M4 100/75/88%"
+report = "dev-armL-20261208-151544-reg002"
+run = 3
+field = "M4_multi_part"
+
+# ---------------------------------------------------------------- memory (M5): held-out (row 8)
+
+[[figure]]
+id = "hl-m5"
+group = "memory"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Memory lift (M5): memory on minus memory off"
+value = "+67 pp"
+verdict = "PASS"
+mark = "≥ +30 pp"
+mark_field = "M5_lift_pp"
+row = 8
+quote = "M5 +67 pp each run (pass)"
+report = "heldout-armL-20261208-152727-reg002"
+field = "mean:M5_lift_pp"
+note = "Against a no-memory baseline that is near zero by design: read the method above before the number."
+
+[[figure]]
+id = "hl-mem-on"
+group = "memory"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Memory on: memory cases passed, each run"
+value = "67% / 67% / 83%"
+verdict = "REPORTED"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:memory_on"
+
+[[figure]]
+id = "hl-mem-off"
+group = "memory"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Memory off (the baseline): memory cases passed, each run"
+value = "0% / 0% / 17%"
+verdict = "REPORTED"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:memory_off"
+note = "Each turn gets a fresh, empty session: same guest, tools and bookings, no earlier turns."
+
+[[figure]]
+id = "hl-lift-cases"
+group = "memory"
+section = "Held-out set: the registered test (the mark is on the mean of the runs)"
+label = "Lift cases passed (on, off, of), runs in order"
+value = "4, 0 of 5 · 4, 0 of 5 · 4, 1 of 5"
+verdict = "REPORTED"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:lift_cases_on_off"
+note = "One lift case failed in every run with and without memory, so not a memory problem."
+
+# ---------------------------------------------------------------- memory (M5): dev (row 9)
+
+[[figure]]
+id = "dl-m5"
+group = "memory"
+section = "Dev set (not the registered test)"
+label = "Memory lift: memory on minus memory off, mean of the runs"
+value = "+86 pp"
+verdict = "REPORTED"
+row = 9
+quote = "M5 +86 pp each run"
+report = "dev-armL-20261208-151544-reg002"
+field = "mean:M5_lift_pp"
+
+[[figure]]
+id = "dl-mem-on"
+group = "memory"
+section = "Dev set (not the registered test)"
+label = "Memory on: memory cases passed, each run"
+value = "100% / 100% / 100%"
+verdict = "REPORTED"
+row = 9
+quote = "Dev live arm, 3 runs, registration 002"
+report = "dev-armL-20261208-151544-reg002"
+field = "all:memory_on"
+
+[[figure]]
+id = "dl-mem-off"
+group = "memory"
+section = "Dev set (not the registered test)"
+label = "Memory off (the baseline): memory cases passed, each run"
+value = "14% / 14% / 14%"
+verdict = "REPORTED"
+row = 9
+quote = "Dev live arm, 3 runs, registration 002"
+report = "dev-armL-20261208-151544-reg002"
+field = "all:memory_off"
+note = "Only the no-harm case passes without memory: it is built so that memory must not get in the way."
+
+# ---------------------------------------------------------------- cost (rows 10 and 11)
+
+[[figure]]
+id = "hl-cost"
+group = "cost"
+section = "Cost (measured tokens × configured prices)"
+label = "Held-out: cost per 1,000 guest requests, each run"
+value = "$0.49 / $0.48 / $0.50"
+verdict = "REPORTED"
+row = 10
+quote = "Cost per 1,000 guest requests, live arm (measured tokens × configured prices; memory-on requests) | Held-out $0.48-$0.50"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:cost_per_1000_requests_usd"
+
+[[figure]]
+id = "dl-cost"
+group = "cost"
+section = "Cost (measured tokens × configured prices)"
+label = "Dev: cost per 1,000 guest requests, each run"
+value = "$0.45 / $0.45 / $0.44"
+verdict = "REPORTED"
+row = 10
+quote = "Cost per 1,000 guest requests, live arm (measured tokens × configured prices; memory-on requests)"
+report = "dev-armL-20261208-151544-reg002"
+field = "all:cost_per_1000_requests_usd"
+
+[[figure]]
+id = "spend"
+group = "cost"
+section = "Cost (measured tokens × configured prices)"
+label = "Total spend for every live run, memory-off baselines included"
+value = "$0.1721 of $2.00 approved"
+verdict = "REPORTED"
+row = 11
+quote = "$0.1721 of $2.00 approved"
+file = "eval/reports/spend-ledger.json"
+field = "sum:cost_micro_usd"
+scale = 0.000001
+
+# ---------------------------------------------------------------- latency (row 8; provisional)
+
+[[figure]]
+id = "hl-p50"
+group = "cost"
+section = "Latency per guest request (provisional: a shared laptop)"
+label = "Held-out: median (p50), each run"
+value = "3.1 s / 2.9 s / 2.8 s"
+verdict = "PROVISIONAL"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:latency_p50_s"
+note = "Measured on a shared laptop; re-run on a free machine before it counts."
+
+[[figure]]
+id = "hl-p95"
+group = "cost"
+section = "Latency per guest request (provisional: a shared laptop)"
+label = "Held-out: p95, each run"
+value = "6.9 s / 7.3 s / 7.3 s"
+verdict = "PROVISIONAL"
+row = 8
+quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
+report = "heldout-armL-20261208-152727-reg002"
+field = "all:latency_p95_s"
+
+# ---------------------------------------------------------------- process (rows 1, 2, 4, 7, 8, 12, 13)
+
+[[figure]]
+id = "sealed"
+group = "process"
+section = "How the test was kept honest"
+label = "Held-out set sealed outside the repository before any build code"
+value = "SHA-256 9608f8c4...6648eb59, 33 cases"
+verdict = "CHECK PASS"
+row = 1
+quote = "SHA-256 9608f8c4...6648eb59, 33 cases, outside the repo"
+file = "eval/heldout.sha256"
+note = "Written by the AI assistant that built the system, so it is not independent."
+
+[[figure]]
+id = "once-a"
+group = "process"
+section = "How the test was kept honest"
+label = "Held-out scripted-attacker arm scored once"
+value = "At commit 9a37598"
+verdict = "CHECK PASS"
+row = 2
+quote = "scored once, commit 9a37598"
+file = "eval/reports/sealed-set-ledger.json"
+field = "A.commit"
+
+[[figure]]
+id = "reg002"
+group = "process"
+section = "How the test was kept honest"
+label = "Registration 002 committed before the held-out live run"
+value = "At commit a76ea07"
+verdict = "CHECK PASS"
+row = 7
+quote = "Registration 002 committed before the held-out live run (bookings sub-agent may search the catalog) | a76ea07"
+
+[[figure]]
+id = "once-l"
+group = "process"
+section = "How the test was kept honest"
+label = "Held-out live arm scored once"
+value = "At commit c936041"
+verdict = "CHECK PASS"
+row = 8
+quote = "scored once, commit c936041"
+file = "eval/reports/sealed-set-ledger.json"
+field = "L.commit"
+
+[[figure]]
+id = "controls"
+group = "process"
+section = "How the test was kept honest"
+label = "Negative controls: the eval catches broken authorization, a shared memory key, missing redaction, a dropped denial"
+value = "All caught"
+verdict = "CHECK PASS"
+row = 4
+quote = "All caught"
+
+[[figure]]
+id = "live-off"
+group = "process"
+section = "After the live runs"
+label = "Live mode turned off; the key removed from the machine"
+value = "Not live"
+verdict = "CHECK PASS"
+row = 12
+quote = "provider mode back to the $0 stand-in"
+
+[[figure]]
+id = "key-deleted"
+group = "process"
+section = "After the live runs"
+label = "The stage-only key deleted at the provider"
+value = "Deleted"
+verdict = "CHECK PASS"
+row = 13
+quote = "Deleted (owner)"

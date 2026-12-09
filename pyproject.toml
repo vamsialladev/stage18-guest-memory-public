@@ -1,0 +1,47 @@
+[project]
+name = "stage18-guest-memory"
+version = "0.1.0"
+description = "Stage 18 of a simulated hotel-group engagement: guest identity, authorization and isolated memory for a multi-agent concierge. Synthetic data."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Vamsi Alla" }]
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts", "eval"]
+# Copied code keeps its original style until a part adapts it (docs/provenance.json lists each file).
+extend-exclude = ["src/aiplatform/pipeline", "src/aiplatform/demo.py", "src/aiplatform/app.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = ["S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S603", "S607"]
+"eval/run_eval.py" = ["S603", "S607"]  # runs git with fixed arguments to record the commit
+"scripts/*" = ["S603", "S607"]
+"src/aiplatform/*" = ["S101", "BLE001"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency markers are meant to sit in argument defaults.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aiplatform", "guestmem", "eval", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q -ra"
+
+[tool.coverage.run]
+source = ["src/guestmem", "eval", "scripts"]
+branch = true
+# Drives a real browser and ffmpeg to record the demo; run by hand, not in CI.
+omit = ["scripts/record_demo.py"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

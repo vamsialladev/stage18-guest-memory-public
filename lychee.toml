@@ -1,0 +1,12 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+exclude = [
+    # LinkedIn answers automated checkers with status 999 (seen in Stage 12).
+    '^https://www\.linkedin\.com/',
+    '^http://localhost',
+    '^http://127\.0\.0\.1',
+]
+exclude_path = ["src/concierge", "data/docs", ".venv"]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true

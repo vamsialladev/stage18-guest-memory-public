@@ -1,0 +1,7 @@
+# gitleaks settings: the default rules, plus folders that are not part of the repository's content.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local virtual environment and caches are never committed"
+paths = ['''\.venv/''', '''__pycache__/''', '''\.pytest_cache/''', '''\.ruff_cache/''']

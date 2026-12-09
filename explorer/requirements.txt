@@ -1,0 +1,4 @@
+# The Stage 18 Results Explorer (explorer/streamlit_app.py): what a host installs for it (a host reads the
+# requirements file beside the app first). The app reads committed files only, so it needs nothing else: no model,
+# no database, no key. Pinned with ~= (patch updates only).
+streamlit~=1.68.0
