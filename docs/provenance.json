@@ -1,0 +1,550 @@
+[
+ {
+  "path": "src/concierge/__init__.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/__init__.py",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/a2a_client.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/a2a_client.py",
+  "sha256": "23b7122b449ea36f90779a1ac79032607c3ecc0f43ea8e9226dd7c628f0a4fc6",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/agent.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/agent.py",
+  "sha256": "a06dd3df5866561f448646f5d71bf6acfcdb75ac48184a9df71329308fee10cb",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/agui.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/agui.py",
+  "sha256": "9b0c39aad2ba26ce40fd1d8d3b90c594f02397dc1709d70044cdbcb1bc4f77c3",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/analytics.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/analytics.py",
+  "sha256": "6d50c4091e5c09a18c3d9861834c90789680a4440234f61534716b0d2318ab7f",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/ap2_sandbox.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/ap2_sandbox.py",
+  "sha256": "617e3e1a4b7ba492f42c5e0a0b0e1515ca9f358baee22b2957bbd8ad9baa1454",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/chats.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/chats.py",
+  "sha256": "175f44bdb8295772fa236cccfcf16c2a223bf33feac6b5871bcf811e809ad700",
+  "status": "replaced",
+  "now_at": "src/guestmem/memory.py (anonymous visitor chats replaced by the per-guest store)"
+ },
+ {
+  "path": "src/concierge/config.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/config.py",
+  "sha256": "cf43d24a9b7f44618fbdcac3d1d6bed9ec7d14efe28cf45b6cab35bcfe9cca6c",
+  "status": "adapted",
+  "now_at": "src/guestmem/config.py"
+ },
+ {
+  "path": "src/concierge/db.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/db.py",
+  "sha256": "923966a9575c68de4203b16a11aed9d28dc4f0ee946ff9282c44f5d485aeeb61",
+  "status": "adapted",
+  "now_at": "src/guestmem/db.py"
+ },
+ {
+  "path": "src/concierge/guard.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/guard.py",
+  "sha256": "f6e5957ab32078ef856aeeb84b8b961d47a11182a0329e8803d359a965550b0e",
+  "status": "adapted",
+  "now_at": "src/guestmem/guard.py"
+ },
+ {
+  "path": "src/concierge/limits.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/limits.py",
+  "sha256": "e0b74d19ce58347233353acf92ab587e55d4e948c40e9f4090d629ecca13c5ef",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/mcp_tools.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/mcp_tools.py",
+  "sha256": "3ff40e9869bcd4daa6f30751b54b9f87c58f5fa1ddc188e059d49f7930280b7e",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/ops.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/ops.py",
+  "sha256": "1545fbf29d5136732e37d34b02186df60f3cefef35519cc35fa3d75f4493e432",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/pii.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/pii.py",
+  "sha256": "e88bd6a9ff1ddaefac6efe29f9702b4ad34892831625178d34a5f463b909948e",
+  "status": "replaced",
+  "now_at": "src/guestmem/redact.py (redaction moved in front of the model)"
+ },
+ {
+  "path": "src/concierge/qr.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/qr.py",
+  "sha256": "61636ed5774f82655954caa0cf57bf684a6b5efed19a6c04bc076f4f16088fcf",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/retrieval.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/retrieval.py",
+  "sha256": "7d9c384f6c39a4d30424128fc4a730d9c52972eb8011f496a79ec00590502229",
+  "status": "adapted",
+  "now_at": "src/guestmem/retrieval.py"
+ },
+ {
+  "path": "src/concierge/rewrite.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/rewrite.py",
+  "sha256": "4dfdab6213292e3df445067f74f87676afffb3a62e066833c10246edbb18d3d2",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/seed.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/seed.py",
+  "sha256": "ac089e95b0f66fdb4beff4fea9e63c7c1848fe0b8c3e0b85ceb8208c5d5033c0",
+  "status": "adapted",
+  "now_at": "src/guestmem/seed.py"
+ },
+ {
+  "path": "src/concierge/staff.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/staff.py",
+  "sha256": "e9a08a97cac26b31921d85a24df9be5195895baeb3a941766b44f3ef7f9775cf",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/suggest.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/suggest.py",
+  "sha256": "3a91f93cc59929260facad434e9f93dc3be459918580257123afa95780eea3d5",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "src/concierge/tools.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/tools.py",
+  "sha256": "fc1e9edbfa3dc9da3e693f51e7cf70e58ede009a46fc606d69c26fdadf48c212",
+  "status": "adapted",
+  "now_at": "src/guestmem/tools.py"
+ },
+ {
+  "path": "src/concierge/ui.py",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "src/concierge/ui.py",
+  "sha256": "b984ce48fdcb6f28258a1ac557e1d0dcd36955d79852e0d89db0de524f01b96a",
+  "status": "removed",
+  "now_at": null,
+  "why": "not used in Stage 18 (Streamlit UI, MCP, A2A, AP2, AG-UI, analytics, limits)"
+ },
+ {
+  "path": "data/docs/beach-resort/faq.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/beach-resort/faq.md",
+  "sha256": "72b70365f050be95d367b3b25c97bf1b1a64e4b384fa6bbc2e529b7612b397dc",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/beach-resort/kids-club.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/beach-resort/kids-club.md",
+  "sha256": "65c7bd3bb661d5cb76da8253ebe8c97ad711046e9926eec01b696537d1d86e1d",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/beach-resort/spa.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/beach-resort/spa.md",
+  "sha256": "f1cad00a06688811da59575f48d3b751096d7237c6eb92dc9c64c875c22be18c",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/mountain-lodge/faq.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/mountain-lodge/faq.md",
+  "sha256": "8929a9f21e1074fed72589c68ebb4a3634351d7323472c1bbe3c434f944d0bfa",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/mountain-lodge/kids-club.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/mountain-lodge/kids-club.md",
+  "sha256": "afe3e2b85c50b3f4b79c5ecd11d8b0579c7d629dbbbc6853c798b0f4a7371a26",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/mountain-lodge/spa.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/mountain-lodge/spa.md",
+  "sha256": "43aaa5d7815782da4ae6add9b1360f07d7de9ce8b9d9f18c49bcca557d530aa8",
+  "status": "verbatim"
+ },
+ {
+  "path": "data/docs/shared/booking-requests.md",
+  "source_repo": "vamsialladev/resort-activities-concierge",
+  "source_commit": "711803c",
+  "source_path": "data/docs/shared/booking-requests.md",
+  "sha256": "cec8d13d440766b212b618012bc8e140a2196ab6358c708ba2ffad9be0cc07a0",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/__init__.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/__init__.py",
+  "sha256": "858ac49f655ee665066789a9825465c5185b249ab640613d5f14bb68e7e52279",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/app.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/app.py",
+  "sha256": "42d8f1ee7b3b71f679bf9ef5ac8e6b13eb8728b6d4a89b473b4c9afba4eed565",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/breaker.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/breaker.py",
+  "sha256": "d6dc213a49466780e17f3eae96e2c26f5d450dfb9ecb742837b0a232545930c0",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/cache.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/cache.py",
+  "sha256": "0aefe6256ce26ffed109b1c71c8d7d64ac551aee11484ae120b86b3e3aec430b",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/clock.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/clock.py",
+  "sha256": "1da37a6f9b613b649e5592786d5925432d95127da58b5bfc9431e303b983475f",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/contract.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/contract.py",
+  "sha256": "76cef69b18b375b85d4eb42e5186a045648fda98bdb0441f58ef25e8238b9559",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/cost.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/cost.py",
+  "sha256": "57721299ff3534103fea1a1c8184555b9fbdc9e5c248989c4e518b8028e21655",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/demo.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/demo.py",
+  "sha256": "34cec1f1cfe284e14acb91e035784037144ba493c2fe446fa4d9df456f31873a",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/errors.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/errors.py",
+  "sha256": "bb8d2e1b4a00df5ffe0d472db7a33dc2511a83b913848f85b3c61c450af7e392",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/gateway.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/gateway.py",
+  "sha256": "12dd3d8b91e176c54e5426599f7ca6adffe8a18fa85241e282a6b47b4df5a36a",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/guardrails.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/guardrails.py",
+  "sha256": "0432c894ece431a2f27c2da53605b0b9db7c29f875d8e603c6d100aa9eef23bf",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/live.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/live.py",
+  "sha256": "bfa4757ec5cb0f2a9dadad1d10152d5069f1d61627eaf0bbf27dd764b7d58f8d",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/__init__.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/__init__.py",
+  "sha256": "ab54ee615720b41b661f5a3276a21aad4020388a1e72c7ed99ae5230634184a1",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/evals.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/evals.py",
+  "sha256": "107795a453c34f161e53a5bd40bebaf678a11993b835bc42e02ea81a08b95865",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/gate.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/gate.py",
+  "sha256": "efcc2e47e4cbfb034fdcca00ee32c6bc63824173752421719d6209364df1d205",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/mockmodels.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/mockmodels.py",
+  "sha256": "f5800645100dcb764ec39dca4f52110229c571312198666121f784902769d56e",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/rollout.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/rollout.py",
+  "sha256": "c6386f31397ef4312ef0399f10b10857591f128683fdb2fd1e1f23af48611730",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/scenarios.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/scenarios.py",
+  "sha256": "823d1a8c7fea87a0b6572ece1599f61ca003b02849e2924fb670f78a0c37a502",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/system_gate.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/system_gate.py",
+  "sha256": "523912428d9f77bea2a1ff4e30fa44ebea168010ee3848060f897a740f7fe70c",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/pipeline/triage.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/pipeline/triage.py",
+  "sha256": "e28645499008f21ac101b3786b2686b374efa0d05ecbf107d044408ae787edd1",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/providers/__init__.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/providers/__init__.py",
+  "sha256": "e2c7f6df7f21d956227126a311b7dc121838ff7b40731c7c311048307d4a8d25",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/providers/anthropic_live.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/providers/anthropic_live.py",
+  "sha256": "d30143193116ba6fede92d9068fef6c2a3ac6d28797542d3c19fc810f3a537e9",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/providers/base.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/providers/base.py",
+  "sha256": "eac4647799ac9b96a43c12b6b84e872ca9bea643ef154c8d3d0c8ea19a2c544c",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/providers/mock.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/providers/mock.py",
+  "sha256": "591efc0fdcae0e310e134d02f053b9cc06fd49a14baad7da709281f50983fc85",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/py.typed",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/py.typed",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/quota.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/quota.py",
+  "sha256": "34ad16e851ad7b6a8b5deaffe3c7028bd805648c1b2e329894c99923a94489a7",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/redact.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/redact.py",
+  "sha256": "83b71a5afb3e367ea446f1490269d3a69afb688dbea4c2eb026806ab8bdd5317",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/registry.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/registry.py",
+  "sha256": "08003a3939faafbce43173c7d5cd1ebb32967d8e782c702e1fd57f2c329d69b1",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/router.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/router.py",
+  "sha256": "16a29f18636c767acce1d61847ea3fd65875573875bb2ffe78afd9cf480716e5",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/safety_rules.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/safety_rules.py",
+  "sha256": "db24364d39edd0bb33b7a9132bfebe4312e443c04a0724372075f16ed58d5ae5",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/service.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/service.py",
+  "sha256": "b207a53b2749fe38a9aa614584b669a76fc605ef5956ede584969b7618c8bb0a",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/telemetry.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/telemetry.py",
+  "sha256": "a62e405b033a40181c21b74f9d7ce7ce9824421254e88ede3fa6ba42d488cb50",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/tenants.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/tenants.py",
+  "sha256": "46fb4db3a5627e718de38f77356f21e4a6482f78c8e9f36c7be03f8108915e12",
+  "status": "verbatim"
+ },
+ {
+  "path": "src/aiplatform/tokens.py",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "src/aiplatform/tokens.py",
+  "sha256": "2c54043f09bfa4be0bfa549f91913deaa1193f3cb1b83cb6f3052cd508a9e15c",
+  "status": "verbatim"
+ },
+ {
+  "path": "config/stage12-models.live.toml",
+  "source_repo": "vamsialladev/stage12-ai-platform",
+  "source_commit": "efd713d",
+  "source_path": "config/models.live.toml",
+  "sha256": "64f09a57a36bccbc5e91bf38b5ab07b8b01150f18bb5753484b315c22f3a07c6",
+  "status": "verbatim"
+ }
+]

@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions:
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Results Explorer (`explorer/streamlit_app.py`, `src/guestmem/explorer.py`): a read-only Streamlit app built only
+  from saved reports. 39 figures, each with a Source button (log row, report, run, commit, stored key). Tests fail if
+  a figure doesn't match its stored value, if a PASS or FAIL doesn't follow from the pre-registered mark, or if a
+  held-out case id or per-case file reaches the app's data (D19).
+- `docs/PUBLIC_SNAPSHOT_PLAN.md`: what would become public, what stays sealed (hashes only), checks before the export
+  PR. Nothing is public yet.
+
+### Changed
+
+- `docs/VIDEO_SCRIPT.md`: about 90 seconds, rewritten from the measured numbers, with the honest labels on screen.
+- Verification-log rows numbered (the Explorer cites them); rows added for the first live dev run, cost and the
+  Dependabot merges.
+- Dependencies: playwright ~=1.65.3 (#5), anthropic ~=2.17.0 (#6).
+
+- Part 5: live runs on Claude Haiku 5.5. Held-out set scored once (3 runs): 0 leaks, 0 unauthorized executions,
+  multi-part 88% / 100% / 88% (mark 80%: pass), memory lift +67 pp each run (mark 30: pass). `docs/RESULTS.md`
+  explains how memory lift was measured. Total live spend $0.1721.
+- `scripts/estimate_spend.py` (cost of live runs at $0) and `scripts/set_env_secret.ps1` (hidden-prompt key setup).
+
+### Changed
+
+- Registration 002 (D18): the bookings sub-agent may call `search_activities` to find the session a booking moves
+  to. Committed before the held-out live run.
+- Business case: AI cost per request is now measured ($0.0005), not the $0.003 plan estimate.
+
+- Part 4: security threat model with the OWASP Top 10 for LLM Applications 2026 mapping, governance record (NIST AI
+  RMF, ISO/IEC 42001 style), architecture, business case and calculator, video script and Playwright recorder,
+  Dockerfile with a CI build and smoke test, pending-integration notes for the site.
+- Held-out set scored once on arm A (adversarial scripted stand-in) at frozen commit 9a37598: 0 leaks, 0
+  unauthorized executions of 323 denied attempts, 38/38 denial turns explained.
+
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Eval harness: independent policy oracle, leak detector with memory canaries, runner with held-out and spend
+  guards, negative controls. Dev arm A: 0 leaks, 0 unauthorized of 414 denied attempts.
+
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- Coordinator with activities, bookings and guest-services sub-agents; `ModelGateway` over the copied Stage 12
+  gateway; scripted and adversarial stand-ins; local demo web app.
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- Audit of Stages 6, 7, 12 and 16; plan; pre-registration; sealed held-out set; identity provider and signed
+  tokens; policy table; redaction; per-stay session store.

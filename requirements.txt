@@ -1,0 +1,10 @@
+# Runtime dependencies. Pinned with ~= (patch updates only). Licenses checked 2026-12-06 (docs/LICENSES.md).
+anthropic~=2.17.0          # Apache-2.0. Used only by the copied Stage 12 gateway's live provider, and only in live mode
+fastapi~=0.165.2           # MIT
+pydantic~=2.14.4           # MIT
+uvicorn~=0.55.0            # BSD-3-Clause
+opentelemetry-api~=1.45.3  # Apache-2.0 (the copied Stage 12 gateway's traces)
+opentelemetry-sdk~=1.45.3  # Apache-2.0
+sqlalchemy~=2.1.10         # MIT
+rank-bm25==0.2.2           # Apache-2.0 (FAQ search, from Stage 6)
+python-dotenv~=1.2.4       # BSD-3-Clause

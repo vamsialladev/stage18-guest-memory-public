@@ -1,0 +1,2 @@
+# Optional: only for scripts/record_demo.py (the demo recording). Not installed by CI.
+playwright~=1.65.3   # Apache-2.0. Browsers: `python -m playwright install chromium` (skipped when already cached)

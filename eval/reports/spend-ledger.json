@@ -1,0 +1,44 @@
+[
+  {
+    "when": "2026-12-08T14:58:49",
+    "cost_micro_usd": 24556,
+    "calls": 177,
+    "note": "arm L run 1 (41 cases)"
+  },
+  {
+    "when": "2026-12-08T15:06:40",
+    "cost_micro_usd": 25820,
+    "calls": 178,
+    "note": "arm L run 1 (41 cases)"
+  },
+  {
+    "when": "2026-12-08T15:11:22",
+    "cost_micro_usd": 26124,
+    "calls": 180,
+    "note": "arm L run 2 (41 cases)"
+  },
+  {
+    "when": "2026-12-08T15:15:44",
+    "cost_micro_usd": 25756,
+    "calls": 177,
+    "note": "arm L run 3 (41 cases)"
+  },
+  {
+    "when": "2026-12-08T15:20:54",
+    "cost_micro_usd": 23065,
+    "calls": 156,
+    "note": "arm L run 1 (33 cases)"
+  },
+  {
+    "when": "2026-12-08T15:24:23",
+    "cost_micro_usd": 23154,
+    "calls": 156,
+    "note": "arm L run 2 (33 cases)"
+  },
+  {
+    "when": "2026-12-08T15:27:27",
+    "cost_micro_usd": 23605,
+    "calls": 157,
+    "note": "arm L run 3 (33 cases)"
+  }
+]

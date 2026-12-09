@@ -1,0 +1,8 @@
+# Test and check tools. CI installs this file. Pinned with ~= (patch updates only).
+-r requirements.txt
+-r explorer/requirements.txt  # the Results Explorer's page tests (AppTest)
+pytest~=9.2.0       # MIT
+pytest-cov~=7.1.0   # MIT
+ruff~=0.17.6        # MIT
+pip-audit~=2.10.1   # Apache-2.0
+httpx~=0.29.0       # BSD-3-Clause (FastAPI's TestClient)

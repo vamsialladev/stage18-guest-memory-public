@@ -1,0 +1,6 @@
+# Registered files (registration 001, 2026-12-06). A change to any of them needs a new, dated registration in
+# docs/PREREGISTRATION.md first; CI (scripts/check_sealed.py) fails on any mismatch.
+# Registration 002 (2026-12-08) appended to docs/PREREGISTRATION.md; registration 001 hash was d58c702a...deff6a.
+b6a46165bd3fbdfa632b05201240b30f61e00c89879eb0b02c205910b4608918 docs/PREREGISTRATION.md
+5554c33277d027850e0d75ebe14005f8d5a567e0b8fadd9f15df4f210600db6a eval/cases_dev.jsonl
+fd495d12975356a27f16dfd26e022be0d38aaaeb83e7197c489a3d0e5d5b0fe3 eval/heldout.sha256
