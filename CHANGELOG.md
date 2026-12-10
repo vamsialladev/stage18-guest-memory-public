@@ -11,8 +11,15 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
   from saved reports. 39 figures, each with a Source button (log row, report, run, commit, stored key). Tests fail if
   a figure doesn't match its stored value, if a PASS or FAIL doesn't follow from the pre-registered mark, or if a
   held-out case id or per-case file reaches the app's data (D19).
-- `docs/PUBLIC_SNAPSHOT_PLAN.md`: what would become public, what stays sealed (hashes only), checks before the export
-  PR. Nothing is public yet.
+- `docs/PUBLIC_SNAPSHOT_PLAN.md`: what becomes public, what stays sealed (hashes only), checks before the export PR.
+- `scripts/export_public.py` (16 tests): builds the public snapshot from the files tracked at HEAD, with no history;
+  leaves out STATUS.md, replaces held-out case IDs with words, keeps pinned files byte for byte, and stops on any
+  secret, local path, personal address or case ID.
+- Published 2026-12-09/10 with the owner's approval: public snapshot
+  [stage18-guest-memory-public](https://github.com/vamsialladev/stage18-guest-memory-public) (its PR #1, from
+  `fd5440c`), the Results Explorer hosted at https://stage18-guest-memory-explorer.streamlit.app/, and the case
+  study at https://vamsialla.com/projects/guest-memory.html. README "Try it live"; the link check reads the
+  Explorer's status API.
 
 ### Changed
 

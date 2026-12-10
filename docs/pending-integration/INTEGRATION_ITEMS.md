@@ -11,8 +11,8 @@ shared files (the brief says to work only in this repository).
 | I4 | Replace regex redaction with Stage 16's detector at the same choke point (`llm._clean`, memory writes) | This repo | Stage 16 finished |
 | I5 | **Roadmap:** an independent held-out set written by the owner (the current one was written by the AI assistant that built the system), scored once under a new registration | This repo | Owner |
 | I6 | Confirm the OWASP LLM Top 10 2026 names on the official page and cite it in SECURITY.md | This repo | Owner or next session |
-| I7 | Case study page, project card, `data/projects.json` entry, link preview image. **Draft page done 2026-12-09:** `projects/guest-memory.html` in a draft site PR (noindex, unlisted, auto-merge off); card, projects.json, preview image and links wait | Portfolio site | "Approve publishing" |
-| I14 | Results Explorer hosting on Streamlit Community Cloud ($0, `explorer/streamlit_app.py`, no secrets) and the public snapshot (docs/PUBLIC_SNAPSHOT_PLAN.md) | This repo | "Approve publishing" |
+| I7 | Case study page, project card, `data/projects.json` entry, link preview image. **Done 2026-12-10:** site PR #56 merged (21285ee); https://vamsialla.com/projects/guest-memory.html live with its card, projects.json entry ("Live demo"), preview image and links; the demo video follows | Portfolio site | Done (video: after Stage 19's run) |
+| I14 | Results Explorer hosting on Streamlit Community Cloud ($0, `explorer/streamlit_app.py`, no secrets) and the public snapshot (docs/PUBLIC_SNAPSHOT_PLAN.md). **Done:** stage18-guest-memory-public PR #1 (2026-12-09); Explorer hosted by the owner (2026-12-10) | This repo | Done |
 | I8 | Verification log rows (see `VERIFICATION_LOG_ROWS.md`) | Shared verification log | Owner |
 | I9 | Handoff notes into the handoff repo (see `HANDOFF_NOTES.md`) | `hotel-ai-handoff` | Owner |
 | I10 | Video: re-record with the live model, then my own voice (docs/VIDEO_SCRIPT.md) | This repo | The same new key and approval as I2 |
