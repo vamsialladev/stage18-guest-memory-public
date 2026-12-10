@@ -1,7 +1,11 @@
-# Public snapshot plan
+# Public snapshot plan (followed 2026-12-09)
 
-> Followed on 2026-12-09 for this snapshot, after the owner approved publishing. The text below is the
-> plan as written while the repository was private.
+> **Done.** The owner approved publishing on 2026-12-09. The snapshot went out as a separate public repository,
+> [stage18-guest-memory-public](https://github.com/vamsialladev/stage18-guest-memory-public), through its PR #1: one
+> commit made by `scripts/export_public.py` from private commit `fd5440c`, with no history, instead of switching this
+> repository to public. The seven checks below ran first; their results are in that PR. The owner hosted the Results
+> Explorer at https://stage18-guest-memory-explorer.streamlit.app/ from the public repository. The text below is the
+> plan as written while nothing was public.
 
 > Simulated client and synthetic data. This repository stays **private** until the owner approves publishing. This
 > plan says what would become public, what stays sealed, and the checks that must pass first. It costs $0: no model

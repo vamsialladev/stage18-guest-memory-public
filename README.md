@@ -13,8 +13,10 @@ call before it runs, and keeps each guest's memory to that guest and that stay.*
 
 <!-- DEMO-VIDEO -->
 
-The chat concierge has no hosted demo (it would need a model key). Run it locally in one command (below), at $0, with a
-scripted stand-in for the model.
+**Try it live:** [the Results Explorer](https://stage18-guest-memory-explorer.streamlit.app/) (stored results only:
+no model, no key, no held-out text; every figure has a Source button; free hosting: may take ~30 s to wake) ·
+[case study](https://vamsialla.com/projects/guest-memory.html). The concierge itself runs locally in one command
+(below), at $0, with a scripted stand-in for the model.
 
 ## At a glance
 
@@ -102,14 +104,15 @@ minus 1/7 without (the one case that doesn't need memory). Held-out +67 pp = 4/6
 
 Cost: **$0.44-$0.50 per 1,000 guest requests**, about $0.0006 per resolved case; total for every live run including
 the memory-off baselines **$0.1721** of the $2.00 approved. Latency (p50 2.5-3.1 s, p95 6.4-7.4 s) is
-**provisional**: the machine was shared.
+**provisional (shared laptop)** until a re-run on a free machine.
 
 **Results Explorer.** Every figure above is also in a read-only Streamlit app, `explorer/streamlit_app.py`, with a
 **Source** button that shows the verification-log row, the saved report, the run and its commit. It reads committed
 files only: no model, no key, no held-out case. A test fails if any figure doesn't match its stored value, if a PASS
 or FAIL doesn't follow from the pre-registered mark, or if a held-out case id or per-case file reaches the app's
-data. Run it locally with `.venv\Scripts\python.exe -m streamlit run explorer/streamlit_app.py`; it isn't hosted
-anywhere yet.
+data. It is hosted at https://stage18-guest-memory-explorer.streamlit.app/ (Streamlit Community Cloud, from the
+public snapshot, no secrets), or run it locally with
+`.venv\Scripts\python.exe -m streamlit run explorer/streamlit_app.py`.
 
 **What the eval taught me so far.** A zero is only worth something if the check can fail. I broke the system four
 ways on purpose (allow every call, one memory key for all guests, no redaction, denial text dropped) and each check
