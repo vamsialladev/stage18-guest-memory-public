@@ -447,40 +447,40 @@ field = "all:cost_per_1000_requests_usd"
 id = "spend"
 group = "cost"
 section = "Cost (measured tokens × configured prices)"
-label = "Total spend for every live run, memory-off baselines included"
-value = "$0.1721 of $2.00 approved"
+label = "Total spend for every live run, memory-off baselines and the latency re-run included"
+value = "$0.1978"
 verdict = "REPORTED"
-row = 11
-quote = "$0.1721 of $2.00 approved"
+row = 15
+quote = "total live spend $0.1978"
 file = "eval/reports/spend-ledger.json"
 field = "sum:cost_micro_usd"
 scale = 0.000001
 
-# ---------------------------------------------------------------- latency (row 8; provisional)
+# ---------------------------------------------------------------- latency (row 15; free machine)
 
 [[figure]]
-id = "hl-p50"
+id = "lat-p50"
 group = "cost"
-section = "Latency per guest request (provisional: a shared laptop)"
-label = "Held-out: median (p50), each run"
-value = "3.1 s / 2.9 s / 2.8 s"
-verdict = "PROVISIONAL"
-row = 8
-quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
-report = "heldout-armL-20261208-152727-reg002"
+section = "Latency per guest request (dev set, measured on a free machine on Dec 11)"
+label = "Dev set: median (p50), one live run"
+value = "2.6 s"
+verdict = "REPORTED"
+row = 15
+quote = "p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11"
+report = "dev-armL-20261211-091804-latency-free-machine"
 field = "all:latency_p50_s"
-note = "Measured on a shared laptop; re-run on a free machine before it counts."
+note = "The held-out set is scored once, so the re-run used the dev set. The earlier shared-laptop figures stay in the verification log."
 
 [[figure]]
-id = "hl-p95"
+id = "lat-p95"
 group = "cost"
-section = "Latency per guest request (provisional: a shared laptop)"
-label = "Held-out: p95, each run"
-value = "6.9 s / 7.3 s / 7.3 s"
-verdict = "PROVISIONAL"
-row = 8
-quote = "Held-out live arm (Claude Haiku 5.5), 3 runs, scored once"
-report = "heldout-armL-20261208-152727-reg002"
+section = "Latency per guest request (dev set, measured on a free machine on Dec 11)"
+label = "Dev set: p95, one live run"
+value = "6.1 s"
+verdict = "REPORTED"
+row = 15
+quote = "p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11"
+report = "dev-armL-20261211-091804-latency-free-machine"
 field = "all:latency_p95_s"
 
 # ---------------------------------------------------------------- process (rows 1, 2, 4, 7, 8, 12, 13)

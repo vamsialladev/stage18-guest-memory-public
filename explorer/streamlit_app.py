@@ -48,7 +48,8 @@ HONEST = (
     "- **Memory lift is measured against a no-memory baseline that is near zero by design.** The lift cases need an "
     "earlier turn to be answered, so the number says memory supplies that context, not that the concierge is that "
     "much better for real guests.\n"
-    "- **Latency is provisional:** measured on a shared laptop, to be re-run on a free machine.\n"
+    "- **Latency:** p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. The held-out set is scored "
+    "once, so it was not run again; the earlier shared-laptop figures stay in the verification log.\n"
     "- **Roadmap:** an independent held-out set written by the owner, and a model-based attacker as its own arm."
 )
 

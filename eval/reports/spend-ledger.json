@@ -40,5 +40,11 @@
     "cost_micro_usd": 23605,
     "calls": 157,
     "note": "arm L run 3 (33 cases)"
+  },
+  {
+    "when": "2026-12-11T09:18:04",
+    "cost_micro_usd": 25759,
+    "calls": 179,
+    "note": "arm L run 1 (41 cases)"
   }
 ]
