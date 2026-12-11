@@ -12,21 +12,26 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
   a figure doesn't match its stored value, if a PASS or FAIL doesn't follow from the pre-registered mark, or if a
   held-out case id or per-case file reaches the app's data (D19).
 - `docs/PUBLIC_SNAPSHOT_PLAN.md`: what becomes public, what stays sealed (hashes only), checks before the export PR.
-- `scripts/export_public.py` (16 tests): builds the public snapshot from the files tracked at HEAD, with no history;
+- `scripts/export_public.py` (18 tests): builds the public snapshot from the files tracked at HEAD, with no history;
   leaves out STATUS.md, replaces held-out case IDs with words, keeps pinned files byte for byte, and stops on any
-  secret, local path, personal address or case ID.
+  secret, local path, personal address or case ID. The demo video and poster are copied as is only because they are
+  listed (`MEDIA`); any other binary file stops the export.
 - Published 2026-12-09/10 with the owner's approval: public snapshot
   [stage18-guest-memory-public](https://github.com/vamsialladev/stage18-guest-memory-public) (its PR #1, from
   `fd5440c`), the Results Explorer hosted at https://stage18-guest-memory-explorer.streamlit.app/, and the case
   study at https://vamsialla.com/projects/guest-memory.html. README "Try it live"; the link check reads the
   Explorer's status API.
+- AI-narrated demo video (1:46, `docs/video/demo-ai-voice.mp4` + poster + captions), recorded from the hosted
+  Results Explorer with video-kit and labelled "AI-narrated"; -16.2 LUFS, true peak -1.6 dBTP. README poster under
+  the demo slot; on the case study.
 
 ### Changed
 
 - `docs/VIDEO_SCRIPT.md`: about 90 seconds, rewritten from the measured numbers, with the honest labels on screen.
 - Verification-log rows numbered (the Explorer cites them); rows added for the first live dev run, cost and the
   Dependabot merges.
-- Dependencies: playwright ~=1.65.3 (#5), anthropic ~=2.17.0 (#6).
+- Dependencies: playwright ~=1.65.3 (#5), anthropic ~=2.17.0 (#6), opentelemetry-api and opentelemetry-sdk
+  ~=1.46.1 (public snapshot Dependabot #2 and #3, applied here first and re-exported; 255 tests, pip-audit clean).
 
 - Part 5: live runs on Claude Haiku 5.5. Held-out set scored once (3 runs): 0 leaks, 0 unauthorized executions,
   multi-part 88% / 100% / 88% (mark 80%: pass), memory lift +67 pp each run (mark 30: pass). `docs/RESULTS.md`

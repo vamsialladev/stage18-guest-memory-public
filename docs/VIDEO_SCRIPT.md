@@ -40,3 +40,19 @@ Explorer, $0.48-$0.50 per 1,000 held-out requests, if a viewer wants it).
 - Close other apps; 1280×800 window; no personal bookmarks or tabs on screen.
 - The Explorer runs locally: `.venv\Scripts\python -m streamlit run explorer/streamlit_app.py` (no key, no model).
 - Labels on screen at the end: "Simulated client engagement · synthetic data" and, if used, "AI-narrated".
+
+## AI narration (used in docs/video/demo-ai-voice.mp4)
+
+Until I record my own voice, the demo video (1:46) is narrated by an AI voice (Kokoro `af_heart`, local) and labelled "AI-narrated" on screen and here. It was recorded from the hosted Guest Memory Results Explorer with Playwright; the captions are the narration, timed to the voice. `/` marks a pause.
+
+| Step | Narration |
+|---|---|
+| intro | This is stage eighteen of a simulated engagement for a fictional hotel group: / a concierge that knows which guest it's talking to. / The data is made up, and this page shows stored results from real runs. |
+| overview | Identity comes from the sign-in, never from what a guest types, / and every tool call is checked in code before it runs. / On a held-out set, scored once with the live model over three runs: / zero cross-guest leaks, and zero unauthorized tool calls. |
+| source | Every figure has a Source button that quotes its log row word for word. |
+| labels | Read these before the numbers. / The AI assistant I build with wrote the held-out set, so it isn't independent, / and the security attacker is a script, not a model. |
+| multipart | Messages with several requests in one: / ninety-two percent fully done on average, against an eighty percent mark. / The three runs were eighty-eight, a hundred, and eighty-eight. |
+| memory | Memory lifted the result by sixty-seven points. / But these cases were built to need the earlier turn, / so the no-memory baseline is near zero by design. |
+| memory_off | Without memory: zero, zero, and seventeen percent. / That shows memory supplies the context; / it doesn't show how often real guests need it. |
+| cost | Every live run together cost about seventeen cents. / Latency is provisional: it was measured on a shared laptop. |
+| close | Next: a held-out set I write myself, and a model-based attacker. / Every figure, its source, and the code are linked below. |
