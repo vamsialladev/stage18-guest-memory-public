@@ -32,7 +32,7 @@ this script, I say what it actually did; I don't re-take until it matches.
 | Ninety-two percent multi-part, mark eighty | `hl-m4-mean` (runs 88%, 100%, 88%) | same |
 | Sixty-seven points of memory lift; baseline near zero by design | `hl-m5`, `hl-mem-off` | same |
 
-Not said, on purpose: latency (provisional until the re-run on a free machine) and cost per request (in the
+Not said, on purpose: cost per request (in the
 Explorer, $0.48-$0.50 per 1,000 held-out requests, if a viewer wants it).
 
 ## Notes for recording
@@ -55,4 +55,8 @@ Until I record my own voice, the demo video (1:46) is narrated by an AI voice (K
 | memory | Memory lifted the result by sixty-seven points. / But these cases were built to need the earlier turn, / so the no-memory baseline is near zero by design. |
 | memory_off | Without memory: zero, zero, and seventeen percent. / That shows memory supplies the context; / it doesn't show how often real guests need it. |
 | cost | Every live run together cost about seventeen cents. / Latency is provisional: it was measured on a shared laptop. |
+
+After recording (2026-12-11): the latency re-run on a free machine replaced the provisional figure (p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11)
+and brought total spend to $0.1978 (about twenty cents). The published video, recorded 2026-12-10, still says the
+earlier wording in its cost step.
 | close | Next: a held-out set I write myself, and a model-based attacker. / Every figure, its source, and the code are linked below. |

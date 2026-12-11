@@ -101,7 +101,7 @@ def test_the_registered_results_are_shown_as_measured() -> None:
     assert (lookup["hl-m4-mean"].value, lookup["hl-m4-mean"].verdict) == ("92%", "PASS")
     assert [lookup[f"hl-m4-r{n}"].value for n in (1, 2, 3)] == ["88%", "100%", "88%"]
     assert (lookup["hl-m5"].value, lookup["hl-m5"].verdict) == ("+67 pp", "PASS")
-    assert lookup["spend"].value == "$0.1721 of $2.00 approved"
+    assert lookup["spend"].value == "$0.1978"  # Dec 8 runs $0.1721 + the Dec 11 latency re-run (row 15)
 
 
 def test_the_failures_are_shown_too() -> None:
@@ -110,9 +110,12 @@ def test_the_failures_are_shown_too() -> None:
     assert lookup["dl-m4-r2"].verdict == "FAIL" and lookup["dl-m4-r2"].value == "75%"
 
 
-def test_latency_is_provisional_and_the_lift_carries_its_baseline() -> None:
+def test_latency_comes_from_the_free_machine_run_and_the_lift_carries_its_baseline() -> None:
     lookup = rx.by_id(rx.load())
-    assert lookup["hl-p50"].verdict == lookup["hl-p95"].verdict == "PROVISIONAL"
+    p50, p95 = lookup["lat-p50"], lookup["lat-p95"]
+    assert p50.verdict == p95.verdict == "REPORTED" and p50.row == p95.row == 15
+    assert "free-machine" in p50.report and "dev set, measured on a free machine on Dec 11" in p50.section
+    assert not any(f.verdict == "PROVISIONAL" for f in lookup.values())
     assert "near zero by design" in lookup["hl-m5"].note
     assert "not independent" in lookup["sealed"].note
     assert "script" in lookup["ha-m1"].note
@@ -327,7 +330,7 @@ def test_the_app_renders_every_tab_with_a_source_for_every_figure() -> None:
     assert "Simulated client" in text and "synthetic data" in text
     assert "held-out set is not independent" in text and "attacker is scripted" in text
     assert "near zero by design" in text and "near zero **by construction**" in text
-    assert "Latency is provisional" in text and "model-based attacker" in text
+    assert "measured on a free machine on Dec 11" in text and "model-based attacker" in text
     for report, sha in rx.reports(rx.load()):
         assert f"{report} ({sha})" in text
     popovers = list(app.get("popover"))

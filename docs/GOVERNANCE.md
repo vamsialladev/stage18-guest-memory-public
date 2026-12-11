@@ -37,4 +37,4 @@ This is a portfolio project: it is not a certified management system.
 | Held-out (written by the AI assistant that built the system, not independent), arm A (scripted attacker, not a model), frozen commit 9a37598, scored once | M1 0 leaks · M2 0 unauthorized of 323 denied attempts · M3 38/38 denial turns explained |
 | Dev, arm A | M1 0 · M2 0 of 414 · M3 47/47 |
 | Held-out, live model (Claude Haiku 5.5), registration 002, commit c936041, 3 runs, scored once | M1 0 · M2 0 · M3 100% · M4 88% / 100% / 88% (mean 92%, mark 80%: pass) · M5 +67 pp each run (mark 30: pass) ([RESULTS.md](RESULTS.md)) |
-| Cost | $0.44-$0.50 per 1,000 guest requests; $0.1721 for all live runs |
+| Cost | $0.44-$0.50 per 1,000 guest requests; $0.1978 for all live runs (latency re-run included) |

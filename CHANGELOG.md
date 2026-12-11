@@ -24,6 +24,10 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 - AI-narrated demo video (1:46, `docs/video/demo-ai-voice.mp4` + poster + captions), recorded from the hosted
   Results Explorer with video-kit and labelled "AI-narrated"; -16.2 LUFS, true peak -1.6 dBTP. README poster under
   the demo slot; on the case study.
+- Latency re-run on a free machine (2026-12-11, one dev live run, $0.0258): p50 2.6 s, p95 6.1 s, dev set. It replaces
+  "provisional (shared laptop)" in the README, docs/RESULTS.md and the Explorer (figures `lat-p50`, `lat-p95`, log row
+  15); the Dec 8 shared-laptop figures stay in the log. Total live spend $0.1978. The runner no longer writes
+  "Latency is provisional" into every live report.
 
 ### Changed
 

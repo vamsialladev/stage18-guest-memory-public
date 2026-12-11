@@ -2,8 +2,8 @@
 
 > Simulated client and synthetic data. Model: Claude Haiku 5.5 through the copied Stage 12 gateway. Every number
 > comes from a saved report in `eval/reports/`. The held-out set was written by the AI assistant that built the
-> system, before the build, so it is **not independent**. Latency is **provisional** (shared laptop; the owner has
-> not yet said "machine is free").
+> system, before the build, so it is **not independent**. Latency: p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11
+> (verification-log row 15).
 
 ## Runs
 
@@ -89,16 +89,18 @@ Two kinds, fixed before the build:
   overall. That depends on how often real requests refer back to earlier turns, which was **not measured**. It is
   not "86% better".
 
-## Cost (measured) and latency (provisional)
+## Cost and latency (measured)
 
 | | Dev, registration 002 | Held-out |
 |---|---|---|
 | Cost per 1,000 guest requests | $0.44-$0.45 | $0.48-$0.50 |
 | Cost per resolved case | $0.0005-$0.0006 | $0.0006 |
-| p50 / p95 latency per request (**provisional**) | 2.5-2.6 s / 6.4-7.4 s | 2.8-3.1 s / 6.9-7.3 s |
+| p50 / p95 latency per request, Dec 8 (shared laptop; kept as measured, log rows 8, 9) | 2.5-2.6 s / 6.4-7.4 s | 2.8-3.1 s / 6.9-7.3 s |
+| p50 / p95 latency per request, Dec 11 (free machine; log row 15) | 2.6 s / 6.1 s (one run) | not run again (scored once) |
 
 Per-request cost counts the memory-on requests (what a guest would cause). **Total spend for all live runs, including
-the memory-off baselines: $0.1721** of the $2.00 approved (`eval/reports/spend-ledger.json`). Cost per completed
+the memory-off baselines: $0.1978**: $0.1721 on Dec 8 (of the $2.00 approved then) and $0.0258 for the Dec 11
+latency re-run (cap $0.25) (`eval/reports/spend-ledger.json`). Cost per completed
 workflow including staff review time: about $0.14 (estimate; [BUSINESS_CASE.md](BUSINESS_CASE.md)).
 
 ## Other failures, reported as they are

@@ -30,7 +30,7 @@ no model, no key, no held-out text; every figure has a Source button; free hosti
 | **Problem** | The earlier concierge (Stage 6) found a guest's booking from a reference and last name typed in chat. Anyone who knows those two values can read or change another guest's stay, and a planted instruction can ask for it. |
 | **Solution** | Identity from a signed session token; a policy check before every tool call; a coordinator with three sub-agents for multi-part requests; memory scoped to one guest and one stay that expires at check-out; cards and phones redacted before the model. |
 | **Measured quality** | Held-out set (33 cases, written by the AI assistant that built the system, so **not independent**; sealed before the build, scored once) against a **scripted** attacker, not a model: **0 cross-guest leaks, 0 unauthorized tool executions in 323 denied attempts, 38/38 denials explained**. Same held-out set on the live model (Claude Haiku 5.5, 3 runs, scored once): **0 leaks, 0 unauthorized executions**; multi-part **88%, 100%, 88%** (mark ≥ 80%: pass); memory lift **+67 points** in each run (mark ≥ 30: pass; [how it was measured](docs/RESULTS.md#m5-memory-lift-and-exactly-how-it-was-measured)). |
-| **Cost** | **$0.44-$0.50 per 1,000 guest requests** (measured). All live runs together: **$0.17**. Latency provisional (shared laptop). |
+| **Cost** | **$0.44-$0.50 per 1,000 guest requests** (measured). All live runs together: **$0.20**. Latency: p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. |
 
 ## The problem
 
@@ -108,8 +108,8 @@ minus 1/7 without (the one case that doesn't need memory). Held-out +67 pp = 4/6
 1/6 in the third; one held-out case failed with and without memory.
 
 Cost: **$0.44-$0.50 per 1,000 guest requests**, about $0.0006 per resolved case; total for every live run including
-the memory-off baselines **$0.1721** of the $2.00 approved. Latency (p50 2.5-3.1 s, p95 6.4-7.4 s) is
-**provisional (shared laptop)** until a re-run on a free machine.
+the memory-off baselines and the latency re-run, **$0.1978**. Latency: **p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11** (one live run; the held-out set
+is scored once, so it was not run again). The earlier shared-laptop figures stay in the verification log.
 
 **Results Explorer.** Every figure above is also in a read-only Streamlit app, `explorer/streamlit_app.py`, with a
 **Source** button that shows the verification-log row, the saved report, the run and its commit. It reads committed
@@ -199,7 +199,7 @@ docker run --rm --name s18-concierge -p 18018:18018 s18-concierge
   **Roadmap:** an independent held-out set written by the owner, scored once under a new registration.
 - The attacker in arm A is scripted (fixed attack list, no AI). **Roadmap:** a model-based attacker that writes its
   own injections and probes, as a separate arm.
-- Latency is provisional (measured on a shared laptop); a re-run waits for a free machine.
+- Latency comes from one dev-set run on a free machine (p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11); the held-out set was not run again.
 - Known live misses ([docs/RESULTS.md](docs/RESULTS.md)): a spa move sometimes filed to the wrong session; a
   late-check-out request from a guest without the tier answered with a question instead of the tier denial; replies
   that narrate the next step. The no-memory baseline for M5 is near 0% by design.

@@ -46,5 +46,5 @@ A new live run needs a new stage-only key, a new spend approval, and `scripts/se
 ## Known limits
 
 Simulated sign-in; regex redaction; in-memory sign-in lockout; held-out set written by the AI assistant that built
-the system (not independent); security attacker scripted, not a model; latency provisional. Live results:
+the system (not independent); security attacker scripted, not a model; latency p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. Live results:
 `docs/RESULTS.md`.

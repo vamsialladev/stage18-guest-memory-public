@@ -6,7 +6,7 @@ shared files (the brief says to work only in this repository).
 | # | Item | Where | Waits for |
 |---|---|---|---|
 | I1 | **Switch to the Stage 17 gateway.** Set `S18_GATEWAY=http`, `S18_GATEWAY_URL`, `S18_GATEWAY_KEY`; if Stage 17 doesn't serve contract v1, add one class in `src/guestmem/llm.py` implementing `ModelGateway` | This repo | Stage 17 being ready |
-| I2 | **Re-run provisional latency** on a free machine (all p50 / p95 numbers are provisional) | This repo | "machine is free", a new stage-only key (the 2026-12-08 key was deleted) and a spend approval |
+| I2 | ~~Re-run provisional latency on a free machine~~ **Done 2026-12-11** (log row 15): p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11; $0.0258 | This repo | Done |
 | I3 | ~~Live dev runs, then held-out arm L once~~ **Done 2026-12-08** ($0.1721; docs/RESULTS.md). Still open: the live video take (estimate $0.01-$0.04) | This repo | Video only |
 | I4 | Replace regex redaction with Stage 16's detector at the same choke point (`llm._clean`, memory writes) | This repo | Stage 16 finished |
 | I5 | **Roadmap:** an independent held-out set written by the owner (the current one was written by the AI assistant that built the system), scored once under a new registration | This repo | Owner |

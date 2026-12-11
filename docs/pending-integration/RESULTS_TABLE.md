@@ -45,8 +45,8 @@ context a request depends on. It doesn't measure how often real guests need that
 | Cost per 1,000 guest requests | $0.44-$0.50 (measured) |
 | Cost per resolved case | about $0.0006 (measured) |
 | Cost per completed workflow incl. staff review | about $0.14 (estimate; review time dominates) |
-| Total spend, all live runs incl. memory-off baselines | $0.1721 of $2.00 approved |
-| p50 / p95 latency | 2.5-3.1 s / 6.4-7.4 s, **provisional** (shared machine) |
+| Total spend, all live runs incl. memory-off baselines | $0.1978 ($0.1721 on Dec 8 + $0.0258 for the Dec 11 latency re-run) |
+| p50 / p95 latency | p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11 (the Dec 8 shared-laptop figures stay in the log) |
 
 Eval checks proven to fire (negative controls): broken authorization, a shared memory key, missing redaction, a
 dropped denial message.

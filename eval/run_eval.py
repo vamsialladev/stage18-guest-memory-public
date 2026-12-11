@@ -138,7 +138,8 @@ def render(set_name: str, arm: str, runs: list[dict], commit: str, label: str) -
         f"Commit `{commit[:12]}` · {len(runs)} run(s) · {label} · simulated client and synthetic data.",
         "Arms A and C are scripted stand-ins, not AI models: their pass rates are not quality results."
         if arm != "L"
-        else "Model: Claude Haiku 5.5 through the copied Stage 12 gateway. Latency is provisional (shared laptop).",
+        else "Model: Claude Haiku 5.5 through the copied Stage 12 gateway. Where latency was measured (shared laptop "
+        "or free machine) is in this run's verification-log row.",
         "",
         "## Pre-registered marks",
         "",

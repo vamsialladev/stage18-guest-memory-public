@@ -55,7 +55,7 @@ run, +86 on dev. How it was measured, in the page's words:
 > depends on. It doesn't show how often real guests need it; that wasn't measured.
 
 **Cost.** $0.44-$0.50 per 1,000 guest requests (measured). Every live run together, including the no-memory
-baselines, cost $0.17. Latency is provisional (shared machine).
+baselines and the latency re-run, cost $0.20. Latency: p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11.
 
 ## Trade-offs
 
