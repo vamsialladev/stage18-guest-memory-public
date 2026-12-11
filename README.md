@@ -12,6 +12,11 @@ call before it runs, and keeps each guest's memory to that guest and that stay.*
 > guests, bookings and stays are **synthetic data**. Published snapshot of a private working repository (one commit, no history); the held-out set appears only as its hash.
 
 <!-- DEMO-VIDEO -->
+<!-- AI-NARRATED-DEMO:START -->
+<a href="https://vamsialla.com/projects/guest-memory.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 18 Guest Memory Results Explorer showing the held-out results scored once with the live model (0 cross-guest leaks, 0 unauthorized tool calls), a Source popover quoting its log row, the honest labels, multi-part requests at 92% against an 80% mark, the memory lift with its near-zero baseline, the spend and the provisional latency" width="720"></a>
+
+**Demo video (1:46, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/guest-memory.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+<!-- AI-NARRATED-DEMO:END -->
 
 **Try it live:** [the Results Explorer](https://stage18-guest-memory-explorer.streamlit.app/) (stored results only:
 no model, no key, no held-out text; every figure has a Source button; free hosting: may take ~30 s to wake) ·

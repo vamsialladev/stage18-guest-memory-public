@@ -1,0 +1,100 @@
+1
+00:00:03,000 --> 00:00:07,864
+This is stage eighteen of a simulated engagement for a fictional hotel
+group:
+
+2
+00:00:08,714 --> 00:00:11,530
+a concierge that knows which guest it's talking to.
+
+3
+00:00:12,380 --> 00:00:16,455
+The data is made up, and this page shows stored results from real
+runs.
+
+4
+00:00:17,062 --> 00:00:20,603
+Identity comes from the sign-in, never from what a guest types,
+
+5
+00:00:21,453 --> 00:00:24,483
+and every tool call is checked in code before it runs.
+
+6
+00:00:25,333 --> 00:00:29,365
+On a held-out set, scored once with the live model over three runs:
+
+7
+00:00:30,215 --> 00:00:33,969
+zero cross-guest leaks, and zero unauthorized tool calls.
+
+8
+00:00:35,593 --> 00:00:39,646
+Every figure has a Source button that quotes its log row word for
+word.
+
+9
+00:00:40,265 --> 00:00:41,950
+Read these before the numbers.
+
+10
+00:00:42,800 --> 00:00:47,515
+The AI assistant I build with wrote the held-out set, so it isn't
+independent,
+
+11
+00:00:48,365 --> 00:00:51,437
+and the security attacker is a script, not a model.
+
+12
+00:00:52,830 --> 00:00:55,091
+Messages with several requests in one:
+
+13
+00:00:55,941 --> 00:01:00,336
+ninety-two percent fully done on average, against an eighty percent
+mark.
+
+14
+00:01:01,186 --> 00:01:04,343
+The three runs were eighty-eight, a hundred, and eighty-eight.
+
+15
+00:01:05,755 --> 00:01:08,678
+Memory lifted the result by sixty-seven points.
+
+16
+00:01:09,528 --> 00:01:12,280
+But these cases were built to need the earlier turn,
+
+17
+00:01:13,130 --> 00:01:16,458
+so the no-memory baseline is near zero by design.
+
+18
+00:01:17,068 --> 00:01:20,375
+Without memory: zero, zero, and seventeen percent.
+
+19
+00:01:21,225 --> 00:01:23,550
+That shows memory supplies the context;
+
+20
+00:01:24,400 --> 00:01:26,853
+it doesn't show how often real guests need it.
+
+21
+00:01:28,274 --> 00:01:31,197
+Every live run together cost about seventeen cents.
+
+22
+00:01:32,047 --> 00:01:35,865
+Latency is provisional: it was measured on a shared laptop.
+
+23
+00:01:37,277 --> 00:01:41,458
+Next: a held-out set I write myself, and a model-based attacker.
+
+24
+00:01:42,308 --> 00:01:45,508
+Every figure, its source, and the code are linked below.
