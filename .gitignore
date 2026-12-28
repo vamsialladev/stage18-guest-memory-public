@@ -32,5 +32,9 @@ docs/video/draft/
 # Local tool settings
 .claude/
 
+# Real model runs: a dry run, and the money ledger that lets a stopped run go on (realruns/README.md)
+realruns/out/dry/
+realruns/out/**/ledger.sqlite*
+
 # Private notes kept outside every repo
 brand-content/

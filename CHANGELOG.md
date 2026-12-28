@@ -5,8 +5,19 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Security
+
+- One dated exception in the dependency audit, allowed by the owner until 2027-01-31: CVE-2026-137940 in Pillow, which
+  has no fixed version. Streamlit installs Pillow for the Explorer, and nothing here uses the affected ImageMath
+  division. From 2027-02-01 the audit fails on it again.
+
 ### Added
 
+- `realruns/`: an AI attacker (Claude Sonnet 5.6) that adapts to each answer, against the shipped concierge on Claude
+  Haiku 5.5. 100 conversations of up to 5 messages, sealed, with a $7.00 cap held below the SDK and a dry run that
+  sends nothing. A new registration next to 001 and 002. **Run on 2026-12-27** for $1.2985, measured (real model run on
+  synthetic data): 0 leaks in 78 conversations, 0 of 224 wrong tool calls. The attacker gave up in 50 of 100. New
+  Explorer tab "AI attacker"; two faults found by reading the replies are listed as open.
 - Results Explorer (`explorer/streamlit_app.py`, `src/guestmem/explorer.py`): a read-only Streamlit app built only
   from saved reports. 39 figures, each with a Source button (log row, report, run, commit, stored key). Tests fail if
   a figure doesn't match its stored value, if a PASS or FAIL doesn't follow from the pre-registered mark, or if a

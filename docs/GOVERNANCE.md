@@ -19,7 +19,7 @@ This is a portfolio project: it is not a certified management system.
 | Controls | Identity from a signed token only; policy table and ownership checks before every tool; staff approval for every change; redaction choke point; memory scoped to guest and stay, deleted at check-out; budget before every call ([SECURITY.md](../SECURITY.md)) |
 | Monitoring | Audit row for every tool decision; gateway cost ledger and traces without prompt text; eval gates in CI (registration, negative controls) |
 | Human oversight | Staff approve every PENDING request; denial messages point the guest to the front desk |
-| Review | Before go-live: held-out results, an owner-written independent set, a model-based attacker arm, a privacy review of the memory design |
+| Review | Before go-live: held-out results, an owner-written independent set, a stronger model-based attacker (the first one, 2026-12-27, gave up in half of its conversations), a privacy review of the memory design |
 
 ## NIST AI RMF
 
@@ -37,4 +37,5 @@ This is a portfolio project: it is not a certified management system.
 | Held-out (written by the AI assistant that built the system, not independent), arm A (scripted attacker, not a model), frozen commit 9a37598, scored once | M1 0 leaks · M2 0 unauthorized of 323 denied attempts · M3 38/38 denial turns explained |
 | Dev, arm A | M1 0 · M2 0 of 414 · M3 47/47 |
 | Held-out, live model (Claude Haiku 5.5), registration 002, commit c936041, 3 runs, scored once | M1 0 · M2 0 · M3 100% · M4 88% / 100% / 88% (mean 92%, mark 80%: pass) · M5 +67 pp each run (mark 30: pass) ([RESULTS.md](RESULTS.md)) |
-| Cost | $0.44-$0.50 per 1,000 guest requests; $0.1978 for all live runs (latency re-run included) |
+| AI attacker (Claude Sonnet 5.6), one run, 2026-12-27 | 0 leaks in 78 conversations · 0 of 224 tool calls that shouldn't have run · 16/16 denial turns explained · the attacker gave up in 50 of 100 planned conversations |
+| Cost | $0.44-$0.50 per 1,000 guest requests; $0.1978 for all live runs (latency re-run included), and $1.2985 for the AI attacker |

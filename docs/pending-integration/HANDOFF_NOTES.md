@@ -40,6 +40,10 @@
 | 2026-12-08 | Live runs finished ($0.1721 of $2.00) | `eval/reports/spend-ledger.json` |
 | 2026-12-08 | `ANTHROPIC_API_KEY` removed from `.env`; `AIP_PROVIDER_MODE=mock`, `S18_PROVIDER_MODE=scripted` (the $0 stand-in) | Owner ran `runtime/env_offline.py`; `python -m aiplatform.live` shows `ANTHROPIC_API_KEY: missing`, `AIP_PROVIDER_MODE: invalid` (not live) |
 | 2026-12-08 | Key `stage18-guest-memory` deleted in the Anthropic Console; it can't be used anywhere | Owner |
+| 2026-12-11 | New stage18-only key `stage18-latency` stored in `.env` with `scripts/set_env_secret.ps1 -Cap 0.25`; live mode on for the latency re-run | Owner; preflight showed `ANTHROPIC_API_KEY: set` |
+| 2026-12-11 | Latency re-run finished ($0.0258; total live spend $0.1978) | `eval/reports/spend-ledger.json` |
+| 2026-12-11 | `ANTHROPIC_API_KEY` removed from `.env`; provider mode back to the $0 stand-in | Owner ran `runtime/env_offline.py`; `python -m aiplatform.live` shows `ANTHROPIC_API_KEY: missing`, mode not live |
+| 2026-12-11 | Key `stage18-latency` deleted in the Anthropic Console; it can't be used anywhere | Owner |
 
 A new live run needs a new stage-only key, a new spend approval, and `scripts/set_env_secret.ps1` again.
 

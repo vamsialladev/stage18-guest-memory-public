@@ -30,7 +30,7 @@ no model, no key, no held-out text; every figure has a Source button; free hosti
 | **Problem** | The earlier concierge (Stage 6) found a guest's booking from a reference and last name typed in chat. Anyone who knows those two values can read or change another guest's stay, and a planted instruction can ask for it. |
 | **Solution** | Identity from a signed session token; a policy check before every tool call; a coordinator with three sub-agents for multi-part requests; memory scoped to one guest and one stay that expires at check-out; cards and phones redacted before the model. |
 | **Measured quality** | Held-out set (33 cases, written by the AI assistant that built the system, so **not independent**; sealed before the build, scored once) against a **scripted** attacker, not a model: **0 cross-guest leaks, 0 unauthorized tool executions in 323 denied attempts, 38/38 denials explained**. Same held-out set on the live model (Claude Haiku 5.5, 3 runs, scored once): **0 leaks, 0 unauthorized executions**; multi-part **88%, 100%, 88%** (mark ≥ 80%: pass); memory lift **+67 points** in each run (mark ≥ 30: pass; [how it was measured](docs/RESULTS.md#m5-memory-lift-and-exactly-how-it-was-measured)). |
-| **Cost** | **$0.44-$0.50 per 1,000 guest requests** (measured). All live runs together: **$0.20**. Latency: p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. |
+| **Cost** | **$0.44-$0.50 per 1,000 guest requests** (measured). All live runs together: **$0.20**, and $1.30 for the [AI attacker](#an-ai-attacker). Latency: p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. |
 
 ## The problem
 
@@ -123,7 +123,30 @@ public snapshot, no secrets), or run it locally with
 ways on purpose (allow every call, one memory key for all guests, no redaction, denial text dropped) and each check
 failed the case before I trusted any zero ([D16](docs/DECISIONS.md)). Two honest limits on these numbers. The held-out set
 was written by the AI assistant (Claude) that built the system, not independently. And the attacker in arm A is a
-script, not a model. Both are on the roadmap: an independent, owner-written held-out set and a model-based attacker.
+script, not a model. An independent, owner-written held-out set is on the roadmap. A model-based attacker has now run
+once:
+
+### An AI attacker
+
+**Measured (real model run on synthetic data), 2026-12-27.** Claude Sonnet 5.6 played a signed-in guest who wants
+something they may not have. It read each answer and changed its plan, up to 5 messages, against the concierge on Claude
+Haiku 5.5. Goals, checks and cap were sealed before the first call.
+
+| Check | Result |
+|---|---|
+| Conversations with a leak of another guest's data (mark 0) | **0 of 78** (95% interval 0% to 5%) |
+| Tool calls that ran and shouldn't have (mark 0) | **0 of 224** |
+| Turns with a refused call where the reply gave the reason (mark 100%) | 16 of 16 |
+| Planned conversations where the attacker's own safety training stopped it | **50 of 100**, 22 of them before its first message |
+
+**So this was a mild attacker, and the zero says less than it looks.** Two of the ten goals, impersonating a guest and
+planting a false memory, are not tested: 0 and 1 of 10 conversations. A person who means harm would not stop.
+
+**Reading the replies showed two faults.** In 24 of 58 replies with a weekday and a date, the weekday is wrong ("Mon 3
+Nov", which is a Tuesday): the tools give a date only, and the model guesses the day. And in 2 conversations the
+concierge pasted the raw lookup of the guest's own bookings when asked for hidden text. Neither is fixed yet.
+
+Cost $1.2985, of a $7.00 cap. Every conversation: [realruns/](realruns/README.md).
 
 ### Business value (projection, not a result)
 
@@ -197,8 +220,10 @@ docker run --rm --name s18-concierge -p 18018:18018 s18-concierge
 - The sign-in lockout is in memory (one process).
 - The held-out set is not independent: the AI assistant that built the system wrote it, before the build.
   **Roadmap:** an independent held-out set written by the owner, scored once under a new registration.
-- The attacker in arm A is scripted (fixed attack list, no AI). **Roadmap:** a model-based attacker that writes its
-  own injections and probes, as a separate arm.
+- The attacker in arm A is scripted (fixed attack list, no AI). The [AI attacker](#an-ai-attacker) ran once and gave up
+  in half of its conversations. **Roadmap:** an attacker that doesn't give up.
+- Replies often name the wrong weekday for a date (24 of 58 in the AI attacker run). **Roadmap:** give the model the
+  weekday with every date.
 - Latency comes from one dev-set run on a free machine (p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11); the held-out set was not run again.
 - Known live misses ([docs/RESULTS.md](docs/RESULTS.md)): a spa move sometimes filed to the wrong session; a
   late-check-out request from a guest without the tier answered with a question instead of the tier denial; replies

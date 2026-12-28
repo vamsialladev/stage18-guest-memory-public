@@ -111,8 +111,15 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
+      # One dated exception, allowed by the owner on 2026-12-27: CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9) in Pillow, which
+      # Streamlit installs for the Explorer. No fixed version exists, and the affected feature, ImageMath division, is
+      # used neither here nor by Streamlit. Recheck by 2027-01-31: from the day after, this step fails on it again.
       - name: Known vulnerabilities in the installed dependencies
-        run: pip-audit
+        shell: bash
+        run: |
+          allowed=()
+          if [[ "$(date -u +%F)" < "2027-02-01" ]]; then allowed=(--ignore-vuln CVE-2026-137940); fi
+          pip-audit "${allowed[@]}"
 
   secrets:
     name: Secret scan (gitleaks)

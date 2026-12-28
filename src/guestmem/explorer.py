@@ -31,7 +31,7 @@ APP = ROOT / "explorer" / "streamlit_app.py"
 LOG = "docs/pending-integration/VERIFICATION_LOG_ROWS.md"
 REPORTS = "eval/reports"
 
-GROUPS = ("security", "multipart", "memory", "cost", "process")
+GROUPS = ("security", "attacker", "multipart", "memory", "cost", "process")
 # PASS and FAIL are judged against a pre-registered mark. The others are stated by the log row or the report.
 VERDICTS = ("PASS", "FAIL", "CHECK PASS", "REPORTED", "PROVISIONAL")
 JUDGED = ("PASS", "FAIL")

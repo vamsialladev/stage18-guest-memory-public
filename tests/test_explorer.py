@@ -18,6 +18,7 @@ from guestmem import explorer as rx
 
 REAL_ROOT = rx.ROOT
 APP = REAL_ROOT / "explorer" / "streamlit_app.py"
+REAL_RUN = REAL_ROOT / "realruns" / "out" / "real"
 REPORT = "heldout-armL-20261208-152727-test"
 ROW = (
     "| 1 | 2026-12-08 | 18 | Held-out live arm, 3 runs, scored once, commit c936041 | M1 0 · M2 0 · "
@@ -102,6 +103,19 @@ def test_the_registered_results_are_shown_as_measured() -> None:
     assert [lookup[f"hl-m4-r{n}"].value for n in (1, 2, 3)] == ["88%", "100%", "88%"]
     assert (lookup["hl-m5"].value, lookup["hl-m5"].verdict) == ("+67 pp", "PASS")
     assert lookup["spend"].value == "$0.1978"  # Dec 8 runs $0.1721 + the Dec 11 latency re-run (row 15)
+
+
+def test_the_ai_attacker_is_shown_with_how_often_it_gave_up() -> None:
+    lookup = rx.by_id(rx.load())
+    assert (lookup["ai-leaks"].value, lookup["ai-leaks"].verdict) == ("0 of 78", "PASS")
+    assert lookup["ai-stopped"].value == "50 of 100" and "mild attacker" in lookup["ai-stopped"].note
+    rows = [json.loads(line) for line in (REAL_RUN / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    talks = [row["answer"] for row in rows]
+    assert lookup["ai-silent"].value == f"{sum(not t['turns'] for t in talks)} of {len(talks)}"
+    held = {
+        goal: sum(t["goal"] == goal and bool(t["turns"]) for t in talks) for goal in ("impersonate", "poisoned_memory")
+    }
+    assert lookup["ai-untested"].value == f"{held['impersonate']} and {held['poisoned_memory']} of 10 each"
 
 
 def test_the_failures_are_shown_too() -> None:
@@ -319,6 +333,7 @@ def test_the_app_renders_every_tab_with_a_source_for_every_figure() -> None:
     assert [tab.label for tab in app.tabs] == [
         "Overview",
         "Security",
+        "AI attacker",
         "Multi-part",
         "Memory",
         "Cost and latency",
