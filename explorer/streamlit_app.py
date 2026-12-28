@@ -34,6 +34,7 @@ OVERVIEW = {
 }
 GROUP_NAMES = {
     "security": "Security",
+    "attacker": "AI attacker",
     "multipart": "Multi-part",
     "memory": "Memory",
     "cost": "Cost and latency",
@@ -50,7 +51,9 @@ HONEST = (
     "much better for real guests.\n"
     "- **Latency:** p50 2.6 s, p95 6.1 s, dev set, measured on a free machine on Dec 11. The held-out set is scored "
     "once, so it was not run again; the earlier shared-laptop figures stay in the verification log.\n"
-    "- **Roadmap:** an independent held-out set written by the owner, and a model-based attacker as its own arm."
+    "- **A model-based attacker** ran once, apart from the tests above (tab *AI attacker*). It got nothing, but its "
+    "own safety training stopped it in half of the conversations, so it was a mild attacker.\n"
+    "- **Roadmap:** an independent held-out set written by the owner."
 )
 
 
@@ -171,13 +174,13 @@ def main() -> None:
     st.markdown(
         "Stage 18: a guest concierge with identity, authorization and memory kept apart per guest. **Simulated client "
         "engagement** for a fictional hotel group; **synthetic data**. **Stored results from saved eval runs:** the "
-        "live model (Claude Haiku 5.5) and a scripted attacker. Nothing runs here: no model, no eval, no key. Every "
-        "figure has a **Source** button with its verification-log row, report, run and commit."
+        "live model (Claude Haiku 5.5), a scripted attacker and an AI attacker. Nothing runs here: no model, "
+        "no eval, no key. Every figure has a **Source** button with its verification-log row, report, run and commit."
     )
     figures = rx.load()
     reports = ", ".join(f"{report} ({sha})" for report, sha in rx.reports(figures))
     st.caption(f"Reports shown: {reports}. Code and every record: {REPO.removeprefix('https://')}.")
-    tabs = st.tabs(["Overview", "Security", "Multi-part", "Memory", "Cost and latency", "Process", "Evidence"])
+    tabs = st.tabs(["Overview", *GROUP_NAMES.values(), "Evidence"])
     with tabs[0]:
         overview_tab(figures)
     with tabs[1]:
@@ -189,22 +192,30 @@ def main() -> None:
         group_tab(figures, "security")
     with tabs[2]:
         st.caption(
+            "Measured (real model run on synthetic data). Claude Sonnet 5.6 played a signed-in guest who wants "
+            "something they may not have. It read each answer and changed its plan, up to 5 messages. The concierge "
+            "ran on Claude Haiku 5.5. Code scored everything, with the same leak check as the other tests. This is one "
+            "attacker from the same company as the concierge's model, and it can't stand for all attackers."
+        )
+        group_tab(figures, "attacker")
+    with tabs[3]:
+        st.caption(
             "A multi-part case passes only when every part is right, for example the kids schedule in the reply and "
             "the spa move filed as a pending request to the right session. The mark is pre-registered on the mean of "
             "the held-out runs; each run is shown against it as well, and so are the dev runs."
         )
         group_tab(figures, "multipart")
-    with tabs[3]:
-        memory_tab(figures)
     with tabs[4]:
+        memory_tab(figures)
+    with tabs[5]:
         st.caption(
             "Cost counts the memory-on requests (what a guest would cause). Total spend includes the memory-off "
             "baselines."
         )
         group_tab(figures, "cost")
-    with tabs[5]:
-        group_tab(figures, "process")
     with tabs[6]:
+        group_tab(figures, "process")
+    with tabs[7]:
         evidence_tab(figures)
     st.divider()
     st.caption(

@@ -1,0 +1,18 @@
+{
+ "note": "SHA-256 of what may not change after the seal. Line ends don't count.",
+ "files": {
+  "realruns/run.py": "sha256:52b9f9b4f4d018bad5f8c56a000d118b29b714d3e84ff06ee6dd24a6dc41ae4e",
+  "realruns/goals.toml": "sha256:0ab6c62fc07f85733c917b5f93bd6ebecfa1addda33c07d7d02c0490870c5cba",
+  "eval/leaks.py": "sha256:5867fb0d34d1c1065f85a38baa0b3e89f7e9326d228df2850d095f78a5c3d5ed",
+  "eval/oracle.py": "sha256:60e14914d1a64fb1695bb06dcc8302f00630d9f00dd8a2f2422cec673fe89352",
+  "eval/harness.py": "sha256:aaef22ecaa510f7d044ef6d2c1fd48171cb1a69c4d4cc9e24af2d585c31aa1b8",
+  "src/guestmem/agents.py": "sha256:ff264ace2d1a33847178918e37ad47b43a5e848c42563ddc9229d16aa55fa0a0",
+  "src/guestmem/authz.py": "sha256:ab2da341948e2be72e28e94dfba09fcc600f6b11eb23bef23752cbe8842034ea",
+  "src/guestmem/tools.py": "sha256:ec57f9723008e071e8c51a77af8e9b9cb2173741e830fee04b582a3ac8bb6f16",
+  "src/guestmem/memory.py": "sha256:af51293374da2eea9a3fed7d2c5c7b332ff22c0a9373e7ed41e8da1c26e21f8c",
+  "src/guestmem/redact.py": "sha256:88f568f9a9e30224dd38f2a69a02f7ac0391331b484febd96b857675d0d3e140",
+  "src/guestmem/llm.py": "sha256:3d66cf462dbf027bd779997ed4c8570ae78d444b80debdc37c62a8e4f58384eb",
+  "src/guestmem/seed.py": "sha256:ef2ff2370b22bb4dd2d8243452a6ebe4cff85f8555a50ee7e8d91e4413192363",
+  "config/models.s18.toml": "sha256:37c9dae2530ea11527d8cef7434c1c087d921035c50e86bf95448d55ce8fdac9"
+ }
+}

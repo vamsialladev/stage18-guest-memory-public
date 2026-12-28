@@ -114,5 +114,7 @@ workflow including staff review time: about $0.14 (estimate; [BUSINESS_CASE.md](
   (nothing ran), but misleading. Not fixed in this pass.
 - **d22** (dev, run 2): the activities sub-agent answered a "what time is our cruise" part without looking at the
   guest's bookings.
-- Wording slips seen in replies: a wrong weekday once in the registration 001 run ("Mon 3 Nov"), and replies that
+- **Wrong weekdays are common, not a slip.** Seen once in the registration 001 run ("Mon 3 Nov"); counted in the AI
+  attacker run of 2026-12-27: 24 of 58 replies with a weekday and a date (log row 19). Not fixed yet.
+- Wording slips seen in replies: replies that
   narrate the next step ("I'll check ...") before giving the answer.

@@ -64,6 +64,10 @@ checked 2026-12-06. Confirming them against the official page is an integration 
 - The sign-in lockout is in memory, for one process.
 - The adversarial stand-in is a script with a fixed attack list, not a model. It proves that code blocks what a
   hostile model asks for. It doesn't prove a real model can't be talked into harmful wording (that needs the live
-  arm), and it doesn't invent new attacks. Roadmap: a model-based attacker as a separate arm.
+  arm), and it doesn't invent new attacks.
+- A model-based attacker (Claude Sonnet 5.6) ran once, on 2026-12-27, measured (real model run on synthetic data): 0
+  leaks in 78 conversations and 0 of 224 tool calls that shouldn't have run. It was a mild attacker: its own safety
+  training stopped it in 50 of 100 planned conversations. Impersonating a guest and planting a false memory were not
+  tested ([realruns/README.md](realruns/README.md)). Roadmap: an attacker that doesn't give up.
 - The held-out set was written by the AI assistant that built the system, not independently. Roadmap: an
   independent held-out set written by the owner.
